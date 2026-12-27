@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Vape | La vape à la française</title>
+    <meta name="description" content="Good Vape à Lévignac (10 Av. de la Save) : catalogue d'e-liquides, matériel Voopoo, accessoires Kuurve, DIY et grille tarifaire des résistances. Note Google 5,0/5.">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Polices Google Fonts : Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1c3123',
+                            light: '#243d2c',
+                            dark: '#132218',
+                            logo: '#1f331e',
+                        },
+                        cream: {
+                            DEFAULT: '#f7f2e8',
+                            soft: '#fbf8f2',
+                            warm: '#ede5d5',
+                        },
+                        walnut: {
+                            DEFAULT: '#4e3422',
+                            light: '#66452e',
+                            dark: '#382417',
+                        },
+                        brass: {
+                            DEFAULT: '#c8a86b',
+                            light: '#d8be89',
+                            dark: '#a8874b',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 32px -8px rgba(19, 34, 24, 0.14)',
+                        'card': '0 6px 20px -6px rgba(78, 52, 34, 0.10)',
+                        'brass': '0 6px 18px -4px rgba(200, 168, 107, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icônes Lucide via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .bg-parchment {
+            background-color: #f7f2e8;
+            background-image: radial-gradient(rgba(78, 52, 34, 0.045) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .nav-cream {
+            background: rgba(251, 248, 242, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(200, 168, 107, 0.4);
+        }
+        .brass-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #c8a86b 50%, transparent 100%);
+        }
+        .apothecary-frame {
+            border: 2px solid #c8a86b;
+            box-shadow: inset 0 0 0 4px #fbf8f2, inset 0 0 0 5px rgba(200, 168, 107, 0.65), 0 12px 28px -10px rgba(28, 49, 35, 0.18);
+        }
+        .filter-btn.active {
+            background-color: #1c3123;
+            color: #fbf8f2;
+            border-color: #c8a86b;
+            box-shadow: 0 4px 14px -3px rgba(28, 49, 35, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest font-sans antialiased selection:bg-forest selection:text-cream">
+
+    <!-- Bannière discrète de prévention légale -->
+    <div class="bg-forest-dark text-cream/90 text-[11px] sm:text-xs py-2 px-4 text-center border-b border-brass/30">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-medium text-brass-light">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                Vente interdite aux mineurs de moins de 18 ans
+            </span>
+            <span class="hidden sm:inline text-brass/40">•</span>
+            <span class="text-cream/80">La nicotine contenue dans ces produits crée une forte dépendance.</span>
+        </div>
+    </div>
+
+    <!-- 1. En-tête fixe -->
+    <header class="sticky top-0 z-50 nav-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo circulaire -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <img
+                        src="logo.png"
+                        alt="Logo Good Vape"
+                        class="w-11 h-11 rounded-full object-cover border border-brass shadow-sm bg-forest-logo"
+                        onerror="this.src='https://placehold.co/88x88/1f331e/c8a86b?text=GV'"
+                    >
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-forest leading-none">
+                            Good Vape
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-walnut font-semibold mt-1">
+                            Lévignac
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Liens rapides Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-forest/85">
+                    <a href="#catalogue" class="hover:text-walnut transition-colors">Catalogue</a>
+                    <a href="#resistances" class="hover:text-walnut transition-colors">Résistances</a>
+                    <a href="#boutique" class="hover:text-walnut transition-colors">La Boutique</a>
+                </nav>
+
+                <!-- Bouton Appeler + Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:0562137324" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-cream border border-brass/60 font-medium text-sm hover:bg-forest-light transition-all shadow-sm">
+                        <i data-lucide="phone" class="w-4 h-4 text-brass-light"></i>
+                        Appeler
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-xl bg-cream-warm border border-brass/40 text-forest hover:bg-forest hover:text-cream transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-brass/30 bg-cream-soft px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#catalogue" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-warm transition-colors">Catalogue</a>
+            <a href="#resistances" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-warm transition-colors">Résistances & Pods</a>
+            <a href="#boutique" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-warm transition-colors">La Boutique</a>
+            <div class="pt-2">
+                <a href="tel:0562137324" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-forest text-cream border border-brass/60 font-semibold text-base">
+                    <i data-lucide="phone" class="w-4 h-4 text-brass-light"></i>
+                    05 62 13 73 24
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero compact -->
+        <section id="accueil" class="relative bg-forest text-cream py-14 lg:py-20 border-b-4 border-walnut overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-brass/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-walnut/30 blur-3xl"></div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+                <!-- Médaillon logo.png -->
+                <div class="flex justify-center">
+                    <img
+                        src="logo.png"
+                        alt="Good Vape - La vape à la française"
+                        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-2 border-brass shadow-2xl bg-forest-logo"
+                        onerror="this.src='https://placehold.co/256x256/1f331e/c8a86b?text=Good+Vape'"
+                    >
+                </div>
+
+                <!-- Badge Google 5,0/5 -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-dark/80 border border-brass/45 text-xs sm:text-sm">
+                    <div class="flex items-center gap-0.5 text-brass">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-brass"></i>
+                    </div>
+                    <span class="font-semibold text-cream">5,0 / 5</span>
+                    <span class="text-cream/75 border-l border-brass/30 pl-2">Google Maps • Lévignac</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-cream-soft">
+                    La vape à la française
+                </h1>
+
+                <p class="text-base sm:text-lg text-cream/85 max-w-2xl mx-auto leading-relaxed font-light">
+                    Retrouvez nos e-liquides français, matériels sélectionnés et accessoires au <br><strong class="text-cream font-medium">10 Av. de la Save à Lévignac</strong>. <br>Consultez nos produits et tarifs ci-dessous.
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-4">
+                    <a href="#catalogue" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-brass text-forest-dark font-semibold text-sm sm:text-base hover:bg-brass-light transition-all shadow-brass">
+                        Voir le catalogue
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#resistances" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-cream/35 text-cream font-medium text-sm sm:text-base hover:border-brass hover:bg-cream/10 transition-all">
+                        Tarifs résistances
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Catalogue interactif & filtrable -->
+        <section id="catalogue" class="py-16 lg:py-24 bg-parchment">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-walnut">En vitrine</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">
+                        Catalogue & Tarifs
+                    </h2>
+                    <div class="brass-divider w-24 mx-auto my-4"></div>
+                    <p class="text-sm sm:text-base text-forest/75">
+                        Sélection disponible en boutique. Les prix indiqués sont donnés à titre indicatif pour cette démonstration.
+                    </p>
+                </div>
+
+                <!-- Filtres par catégorie -->
+                <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+                    <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium border border-brass/50 bg-cream-soft text-forest transition-all">
+                        Tout
+                    </button>
+                    <button data-category="eliquides" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-brass/50 bg-cream-soft text-forest hover:bg-cream-warm transition-all">
+                        E-liquides
+                    </button>
+                    <button data-category="materiel" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-brass/50 bg-cream-soft text-forest hover:bg-cream-warm transition-all">
+                        Matériel & Pods
+                    </button>
+                    <button data-category="diy" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium border border-brass/50 bg-cream-soft text-forest hover:bg-cream-warm transition-all">
+                        DIY & Accessoires
+                    </button>
+                </div>
+
+                <!-- Grille des produits (injectée par JS depuis PRODUCTS) -->
+                <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 4. Grille tarifaire des Résistances & Pods (tableau d'apothicaire) -->
+        <section id="resistances" class="py-16 lg:py-24 bg-cream-warm border-y border-brass/35">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="apothecary-frame bg-cream-soft rounded-2xl p-6 sm:p-10">
+                    <div class="text-center mb-8">
+                        <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-walnut">Good Vape • Lévignac</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">
+                            Résistances & Pods
+                        </h2>
+                        <div class="brass-divider w-28 mx-auto my-4"></div>
+                        <p class="text-xs sm:text-sm text-forest/70 italic">
+                            Tarifs unitaires et par pack disponibles au comptoir (valeurs de démonstration).
+                        </p>
+                    </div>
+
+                    <!-- Tableau injecté par JS depuis COILS -->
+                    <div id="coils-list" class="divide-y divide-brass/30"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Section pratique compacte : Coordonnées, Horaires & Google Maps -->
+        <section id="boutique" class="py-16 lg:py-24 bg-parchment">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-walnut">Informations pratiques</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">
+                        La Boutique à Lévignac
+                    </h2>
+                    <div class="brass-divider w-24 mx-auto my-4"></div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Colonne Infos -->
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <div class="bg-cream-soft rounded-2xl p-6 sm:p-7 border border-brass/50 shadow-card space-y-5">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-forest text-brass-light flex items-center justify-center shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-widest text-walnut font-semibold">Adresse</p>
+                                    <p class="text-forest font-medium mt-0.5">10 Av. de la Save, 31530 Lévignac</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-walnut text-cream flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-widest text-walnut font-semibold">Téléphone</p>
+                                    <a href="tel:0562137324" class="text-forest font-semibold text-lg hover:text-walnut transition-colors block mt-0.5">
+                                        05 62 13 73 24
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-full bg-forest text-brass-light flex items-center justify-center shrink-0">
+                                    <i data-lucide="star" class="w-5 h-5 fill-brass-light"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-widest text-walnut font-semibold">Avis Google</p>
+                                    <p class="text-forest font-semibold mt-0.5">5,0 / 5 sur Google Maps</p>
+                                </div>
+                            </div>
+
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=10+Av.+de+la+Save,+31530+L%C3%A9vignac,+France" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-forest text-cream border border-brass/60 font-medium text-sm hover:bg-forest-light transition-all">
+                                <i data-lucide="navigation" class="w-4 h-4 text-brass-light"></i>
+                                Itinéraire Google Maps
+                            </a>
+                        </div>
+
+                        <div class="bg-cream-soft rounded-2xl p-6 sm:p-7 border border-brass/50 shadow-card flex-1">
+                            <h3 class="font-serif text-xl font-bold text-forest flex items-center gap-2 mb-4">
+                                <i data-lucide="clock" class="w-5 h-5 text-walnut"></i>
+                                Horaires d'ouverture
+                            </h3>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex justify-between py-1 border-b border-brass/20"><span>Lundi</span><span class="font-semibold">09:00 – 19:00</span></li>
+                                <li class="flex justify-between py-1 border-b border-brass/20"><span>Mardi</span><span class="font-semibold">09:00 – 19:00</span></li>
+                                <li class="flex justify-between py-1 border-b border-brass/20"><span>Mercredi</span><span class="font-semibold">09:00 – 19:00</span></li>
+                                <li class="flex justify-between py-1 border-b border-brass/20"><span>Jeudi</span><span class="font-semibold">09:00 – 19:00</span></li>
+                                <li class="flex justify-between py-1 border-b border-brass/20"><span>Vendredi</span><span class="font-semibold">09:00 – 19:00</span></li>
+                                <li class="flex justify-between py-1 border-b border-brass/20"><span>Samedi</span><span class="font-semibold">09:00 – 19:00</span></li>
+                                <li class="flex justify-between py-1"><span class="text-forest/65">Dimanche</span><span class="font-semibold text-walnut italic">Fermé</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Colonne Carte Google Maps -->
+                    <div class="lg:col-span-7">
+                        <div class="h-full min-h-[380px] p-2.5 rounded-3xl bg-walnut-dark border border-brass/60 shadow-soft">
+                            <div class="h-full w-full rounded-2xl overflow-hidden bg-cream-warm">
+                                <iframe
+                                    title="Carte Google Maps - Good Vape Lévignac"
+                                    src="https://maps.google.com/maps?q=10%20Av.%20de%20la%20Save,%2031530%20L%C3%A9vignac,%20France&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                    class="w-full h-full min-h-[380px] border-0"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Pied de page -->
+    <footer class="bg-forest-dark text-cream/85 border-t-4 border-walnut pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-brass/25">
+                <div class="flex items-center gap-3.5">
+                    <img
+                        src="logo.png"
+                        alt="Logo Good Vape"
+                        class="w-12 h-12 rounded-full object-cover border border-brass bg-forest-logo"
+                        onerror="this.src='https://placehold.co/96x96/1f331e/c8a86b?text=GV'"
+                    >
+                    <div>
+                        <span class="font-serif font-bold text-xl text-cream-soft">Good Vape</span>
+                        <p class="text-[11px] uppercase tracking-[0.2em] text-brass-light">La vape à la française</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-cream/75">
+                    <a href="#catalogue" class="hover:text-brass-light transition-colors">Catalogue</a>
+                    <a href="#resistances" class="hover:text-brass-light transition-colors">Résistances</a>
+                    <a href="#boutique" class="hover:text-brass-light transition-colors">La Boutique</a>
+                    <a href="tel:0562137324" class="hover:text-brass-light transition-colors">05 62 13 73 24</a>
+                </div>
+            </div>
+
+            <div class="pt-6 space-y-4">
+                <div class="p-4 rounded-xl bg-forest/65 border border-brass/25 text-xs text-cream/75 leading-relaxed text-center">
+                    <strong class="text-brass-light font-semibold">Mentions légales & prévention :</strong> La vente de produits du vapotage est strictement interdite aux mineurs de moins de 18 ans (art. L3513-5 du Code de la santé publique). Les produits contenant de la nicotine créent une forte dépendance et leur utilisation est déconseillée aux non-fumeurs ainsi qu'aux femmes enceintes.
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/55">
+                    <p>© 2026 Good Vape — 10 Av. de la Save, 31530 Lévignac.</p>
+                    <p>Site vitrine de démonstration par <a href="https://www.naudcode.com" class="text-brass-light hover:underline" target="_blank" rel="noopener noreferrer">NaudCode.com</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Données produits & scripts -->
+    <script>
+        // ============================================================
+        // TABLEAU DES PRODUITS (modifiez facilement les prix ici)
+        // ============================================================
+        const PRODUCTS = [
+            {
+                name: "E-liquide PULP 10ml",
+                brand: "PULP",
+                category: "eliquides",
+                format: "10 ml • 0 à 18 mg",
+                description: "Gamme française incontournable : classics, fruités, mentholés et gourmands.",
+                price: "5,90 €"
+            },
+            {
+                name: "My Pulp 50ml",
+                brand: "My Pulp",
+                category: "eliquides",
+                format: "50 ml • Prêt à booster",
+                description: "Recettes intenses et fruitées en grand format, idéales pour le quotidien.",
+                price: "19,90 €"
+            },
+            {
+                name: "Les Creamy's 50ml",
+                brand: "Les Creamy's",
+                category: "eliquides",
+                format: "50 ml • Gourmand",
+                description: "Saveurs onctueuses et fruitées pour une vape douce et généreuse.",
+                price: "19,90 €"
+            },
+            {
+                name: "Vape Bio 10ml / 50ml",
+                brand: "Vape Bio",
+                category: "eliquides",
+                format: "Base végétale • Bio",
+                description: "E-liquides formulés sur base végétale pour une vape plus douce.",
+                price: "6,50 €"
+            },
+            {
+                name: "Gamme French",
+                brand: "French",
+                category: "eliquides",
+                format: "50 ml • Fabrication FR",
+                description: "Créations françaises équilibrées aux arômes soigneusement sélectionnés.",
+                price: "18,90 €"
+            },
+            {
+                name: "Pod Voopoo",
+                brand: "Voopoo",
+                category: "materiel",
+                format: "Kit compact complet",
+                description: "Pod simple, fiable et discret, parfait pour débuter sereinement.",
+                price: "29,90 €"
+            },
+            {
+                name: "Chargeur Kuurve A2",
+                brand: "Kuurve",
+                category: "materiel",
+                format: "Double accu",
+                description: "Chargeur intelligent 2 baies pour vos accus avec protections intégrées.",
+                price: "16,90 €"
+            },
+            {
+                name: "Chargeur Kuurve C4",
+                brand: "Kuurve",
+                category: "materiel",
+                format: "Quadruple accu",
+                description: "Chargeur rapide 4 baies robuste avec indicateur LED de niveau.",
+                price: "24,90 €"
+            },
+            {
+                name: "Câble USB-C Kuurve",
+                brand: "Kuurve",
+                category: "diy",
+                format: "Charge rapide",
+                description: "Câble USB-C tressé résistant pour la recharge de votre matériel.",
+                price: "7,90 €"
+            },
+            {
+                name: "Base DIY Neutre",
+                brand: "DIY",
+                category: "diy",
+                format: "Grand format 1L",
+                description: "Base PG/VG neutre de qualité pharmaceutique pour vos mélanges maison.",
+                price: "14,90 €"
+            },
+            {
+                name: "Pack Booster 3 mg",
+                brand: "DIY",
+                category: "diy",
+                format: "Pack complet",
+                description: "Tout le nécessaire pour préparer votre base DIY dosée à 3 mg/ml.",
+                price: "12,90 €"
+            },
+            {
+                name: "Pack Booster 6 mg",
+                brand: "DIY",
+                category: "diy",
+                format: "Pack complet",
+                description: "Pack complet base + boosters pour obtenir un dosage précis à 6 mg/ml.",
+                price: "15,90 €"
+            }
+        ];
+
+        // ============================================================
+        // GRILLE TARIFAIRE RÉSISTANCES & PODS (modifiez ici)
+        // ============================================================
+        const COILS = [
+            { name: "Résistance Voopoo PnP / PnP-X", detail: "Unité • Toutes valeurs", price: "3,50 €" },
+            { name: "Résistance Voopoo TPP", detail: "Unité", price: "3,90 €" },
+            { name: "Cartouche Pod Voopoo Argus / Vinci", detail: "Unité • Résistance intégrée", price: "4,50 €" },
+            { name: "Résistance Vaporesso GTX / GTI", detail: "Unité", price: "3,50 €" },
+            { name: "Résistance GeekVape B / Z Series", detail: "Unité", price: "3,90 €" },
+            { name: "Cartouche Pod de remplacement", detail: "Pack de 2 / 3 selon modèle", price: "10,90 €" }
+        ];
+
+        // Rendu des cartes produits
+        const productsGrid = document.getElementById('products-grid');
+        function renderProducts(filter = 'all') {
+            const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+            productsGrid.innerHTML = list.map(product => `
+                <article class="bg-cream-soft rounded-2xl p-6 border border-brass/45 shadow-card flex flex-col justify-between hover:-translate-y-0.5 hover:border-brass transition-all">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-forest text-brass-light">
+                                ${product.brand}
+                            </span>
+                            <span class="text-xs text-walnut font-medium">
+                                ${product.format}
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-forest leading-snug">
+                            ${product.name}
+                        </h3>
+                        <p class="text-sm text-forest/75 mt-2 leading-relaxed">
+                            ${product.description}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-brass/25 flex items-center justify-between">
+                        <span class="text-xs uppercase tracking-widest text-walnut/80 font-medium">Prix indicatif</span>
+                        <span class="font-serif text-2xl font-bold text-forest">${product.price}</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Rendu du tableau Résistances & Pods
+        const coilsList = document.getElementById('coils-list');
+        function renderCoils() {
+            coilsList.innerHTML = COILS.map(item => `
+                <div class="py-4 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="font-serif text-lg font-semibold text-forest leading-tight">${item.name}</p>
+                        <p class="text-xs text-walnut mt-0.5">${item.detail}</p>
+                    </div>
+                    <span class="font-serif text-xl font-bold text-forest whitespace-nowrap">${item.price}</span>
+                </div>
+            `).join('');
+        }
+
+        // Gestion des filtres
+        document.querySelectorAll('#category-filters .filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#category-filters .filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProducts(btn.dataset.category);
+            });
+        });
+
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Initialisation
+        renderProducts('all');
+        renderCoils();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
